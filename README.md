@@ -27,7 +27,7 @@ flowchart TD
 - `tests/test_assistant.py`: automated functional and negative tests.
 
 ## Prerequisites and setup
-Python 3.10+ recommended.
+Python 3.10+ recommended. Streamlit 1.54+ is required for the current full-width layout API.
 
 ```bash
 python -m venv .venv
@@ -42,7 +42,7 @@ streamlit run app.py
 ```
 The local SQLite database `inspection.db` is created automatically beside the project root on first use. Do not commit the database if it contains non-synthetic site data.
 
-To add the synthetic passed, failed, and pending examples to a database explicitly, call `seed_demo_data()` from `src.seeding`. It adds only missing demo sites and can safely be run more than once.
+Use **Load synthetic demo scenarios** in the sidebar to add the passed, failed, and pending examples. The operation adds only missing demo site IDs and never overwrites existing site records. The dashboard shows their check counts and details. The same operation is available programmatically through `seed_demo_data()` in `src.seeding`.
 
 ## Tests
 ```bash
