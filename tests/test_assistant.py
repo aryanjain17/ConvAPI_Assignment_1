@@ -54,6 +54,20 @@ def test_multi_turn_site_context_is_retained(bot):
     second, state = bot.reply("show missing checks", state)
     assert "SOLAR-001" in first and "SOLAR-001" in second
 
+def test_missing_site_clarification_recovers_and_replays_request(bot):
+    bot.create_site("SOLAR-001", "North Ridge")
+    state = {}
+
+    clarification, state = bot.reply("show checks", state)
+    invalid, state = bot.reply("?", state)
+    answer, state = bot.reply("SOLAR-001", state)
+
+    assert "Which site" in clarification
+    assert "valid site ID" in invalid
+    assert "SOLAR-001" in answer and "0/6 checks complete" in answer
+    assert "electrical_isolation" in answer
+    assert "awaiting" not in state
+
 def test_approval_followup_uses_prior_site_context(bot):
     bot.create_site("SOLAR-001", "North Ridge")
     state = {}

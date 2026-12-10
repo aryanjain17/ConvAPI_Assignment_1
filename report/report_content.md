@@ -8,6 +8,7 @@
 3. HARISHANKAR JALAN — 2025AA05904
 4. Khan Nabeel Aijazullah — 2025AA05942
 
+**GitHub repository:** https://github.com/aryanjain17/ConvAPI_Assignment_1
 **Development environment specified by the group:** BITS Prayogshala. Prayogshala execution, screenshots and logs remain to be captured. **Coordinator:** to be confirmed by the group.
 
 **Submission status:** Draft technical report and runnable prototype. Complete the marked team, Prayogshala, repository and recording evidence before LMS submission.
@@ -20,28 +21,36 @@ Installation and commissioning workflows depend on complete inspection records, 
 
 **Target users:** solar installation engineers, site inspectors, commissioning engineers and project supervisors.
 
-**Objectives:** (1) register sites; (2) maintain mandatory check records; (3) require evidence for PASS; (4) retain site context across turns; (5) block commissioning while requirements are incomplete; (6) distinguish a simulated action from a real approval.
+**Measurable objectives:** create exactly six configured mandatory checks for each new site; reject every PASS update without non-blank evidence; reject every commissioning attempt with an incomplete or failed check; and pass all committed scripted context/gate tests (target 100%). These thresholds apply to the prototype test workload, not real-world inspection accuracy.
 
 **Boundaries:** synthetic data only; no external actions; no real electrical measurement or image interpretation; no standards certification; no real commissioning approval.
 
 ## 2. Five conversational use cases
-| # | User input | Expected assistant behavior | Success criterion |
-|---|---|---|---|
-| 1 | “Create site for SOLAR-001 North Ridge Solar” | Creates a site and six mandatory checks | Site and checks appear in SQLite |
-| 2 | “Show checks for SOLAR-001” | Displays status and evidence for each check | All configured checks are listed |
-| 3 | “Show missing checks” (after selecting a site in a previous turn) | Reuses active site context | User does not need to repeat site ID |
-| 4 | “Commission SOLAR-001” while checks are incomplete | Blocks the action and explains missing requirements | No commissioned state is written |
-| 5 | “Approve by Demo Supervisor” after completing all checks | Requires approval identity and records simulated commissioning | Success message explicitly says SIMULATED |
+| # | User input | Expected assistant behavior | Expected output | Success criterion |
+|---|---|---|---|---|
+| 1 | “Create site for SOLAR-001 North Ridge Solar” | Creates a site and six mandatory checks | “Created inspection record for SOLAR-001 with 6 mandatory checks.” | Site and all six checks appear in SQLite |
+| 2 | “Show checks for SOLAR-001” | Displays status and evidence for each check | “SOLAR-001: 0/6 checks complete” followed by the checklist | All configured checks are listed |
+| 3 | “Show missing checks” after a previous site turn | Reuses active site context | Site ID and outstanding mandatory checks are shown without asking for the ID again | Context test passes without repeating site ID |
+| 4 | “Commission SOLAR-001” while checks are incomplete | Blocks the action and explains missing requirements | “NOT eligible: mandatory checks or evidence remain incomplete.” | No commissioned state is written |
+| 5 | “Approve by Demo Supervisor” after completing all checks and requesting commissioning | Requires approval identity and records simulated commissioning | “SIMULATED commissioning recorded for SOLAR-001…” | Success message explicitly says SIMULATED; no real action is performed |
 
 ## 3. Requirements
 **Functional:** site registration; six mandatory checks; status updates; evidence reference required for PASS; progress and missing-check view; context retention; commissioning eligibility evaluation; explicit approval identity; graceful invalid-input handling.
 
 **Non-functional:** local reproducibility; parameterised SQL; transparent deterministic gate; no secrets; clear simulation labeling; unit tests for core rules.
 
+### Evaluation metrics
+| Metric | Measurement and Phase I threshold |
+|---|---|
+| Commissioning-gate correctness | Correct decisions / deterministic incomplete and complete cases; target 100%. Incomplete, failed or evidence-free checks must never result in commissioning success. |
+| PASS evidence enforcement | Blank/whitespace evidence attempts rejected; target 100%. |
+| Context and clarification recovery | Scripted follow-up and context tests successfully use the supplied site without asking for it again; target 100%. |
+| Test pass rate | Passed automated cases / all committed pytest cases; target 100%. A passing suite is not a substitute for domain approval or Prayogshala evidence. |
+
 ## 4. Architecture and design
 The Streamlit interface calls a Python dialogue manager and application service. The service validates inputs and persists site/check state in SQLite. The dialogue manager stores active site ID and pending clarification state in the Streamlit session. Responses show the result or request missing information. See `docs/architecture.md` and `README.md` for component responsibilities and the data model.
 
-**Data flow:** user text/form → input validation and intent handling → active conversation context → application rule → SQLite read/write → response generation → interface.
+**Data flow:** user text/form → input validation and intent handling → active conversation context → application rule → SQLite read/write → response generation → interface. High-level architecture, component responsibilities, and a user-to-response sequence are documented in `docs/architecture.md`.
 
 **Commissioning invariant:** every configured mandatory check must exist, be PASS and contain a non-empty evidence reference; an approval identity is required. Otherwise the request is rejected without changing the commissioned flag.
 
@@ -85,7 +94,7 @@ Source files: `app.py`, `src/assistant.py`, and `tests/test_assistant.py`. The a
 Capture actual application transcripts in Prayogshala; the above are designed demonstration scripts, not claimed screenshots.
 
 ## 8. Initial testing
-Local development test command: `pytest -q`. The recorded local run completed **9 tests passed**. Tests cover site creation, duplicate rejection, evidence-required PASS, incomplete commissioning rejection, complete-check commissioning simulation, invalid status, unknown site, multi-turn context retention and approval follow-up context.
+Local development test command: `pytest -q`. The local run recorded during this repository review completed **14 tests passed**. Tests cover site creation, duplicate rejection, evidence-required PASS, incomplete commissioning rejection, complete-check commissioning simulation, invalid status, unknown site, multi-turn context retention, missing-site clarification recovery, approval follow-up context, validation helpers, synthetic seeding and failed-check blocking. This local run does not satisfy the required BITS Prayogshala execution evidence.
 
 | Test | Expected | Local actual |
 |---|---|---|
@@ -97,6 +106,7 @@ Local development test command: `pytest -q`. The recorded local run completed **
 | Invalid status | Reject status | PASS |
 | Unknown site | Graceful error | PASS |
 | Multi-turn context | Reuse prior site | PASS |
+| Missing-site clarification | Request and then use site ID; replay original request | PASS |
 | Approval follow-up | Preserve site context | PASS |
 
 **Evidence qualification:** these results are from the available local development environment, not BITS Prayogshala. Re-run in Prayogshala and attach terminal output/screenshots before claiming compliance with the assignment's environment requirement. Record Python and package versions from the actual environment.

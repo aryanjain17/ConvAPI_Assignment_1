@@ -3,6 +3,7 @@
 **Course:** BITS Pilani WILP, Conversational AI (AIMLCZG521)  
 **Assessment:** Assignment 1 — Phase I  
 **Status:** Runnable academic prototype; execution evidence must be captured in BITS Prayogshala.
+**Repository:** https://github.com/aryanjain17/ConvAPI_Assignment_1
 
 ## Purpose
 A context-aware conversational workflow that tracks mandatory renewable-energy installation checks and prevents a site from being marked commissioned while any mandatory check is pending, failed, or lacks evidence. The current demonstration dataset is synthetic.
@@ -47,7 +48,7 @@ To add the synthetic passed, failed, and pending examples to a database explicit
 ```bash
 pytest -q
 ```
-Record the actual terminal output and environment versions in `evidence/` after running in BITS Prayogshala.
+The tests cover site creation, mandatory-check validation, commissioning gates, synthetic-data seeding, multi-turn context, and recovery after a missing-site clarification. Record the actual terminal output and environment versions from BITS Prayogshala in the report/evidence package; local tests do not establish that environment requirement.
 
 ## Demonstration workflow
 1. Register site `SOLAR-001` / `North Ridge Solar`.
@@ -76,6 +77,8 @@ Fill this table from the actual BITS Prayogshala run; do not infer values.
 | Inference framework / batch size | Not applicable |
 | Test command and date | [capture] |
 | Test output | [paste actual output] |
+
+Evaluation metrics and their Phase I acceptance thresholds are defined in [`docs/architecture.md`](docs/architecture.md#evaluation-metrics-and-acceptance-thresholds).
 
 ## Team identity
 | Member | Registration number |

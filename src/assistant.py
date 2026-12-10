@@ -119,6 +119,19 @@ class InspectionAssistant:
             return "Please enter a request. For example: 'check status for SOLAR-001'.", state
         m = re.search(r'(?:\bFOR\s+|\bSITE\s+|\bCOMMISSION\s+)([A-Z][A-Z0-9_\-]{2,29})', msg.upper())
         site = m.group(1) if m else state.get("site_id")
+        if state.get("awaiting") == "site_id" and not m:
+            candidate = normalize_site_id(msg)
+            if not is_valid_site_id(candidate):
+                return "Please provide a valid site ID using 3–30 letters, numbers, hyphens or underscores.", state
+            state["site_id"] = candidate
+            state.pop("awaiting", None)
+            pending_message = state.pop("pending_message", None)
+            if pending_message:
+                return self.reply(pending_message, state)
+            return f"Using site {candidate}. What would you like to check?", state
+        if m and state.get("awaiting") == "site_id":
+            state.pop("awaiting", None)
+            state.pop("pending_message", None)
         if re.search(r'create|register|new site', msg, re.I):
             parts = re.split(r'\s+for\s+', msg, maxsplit=1, flags=re.I)
             if len(parts) == 2:
@@ -141,6 +154,7 @@ class InspectionAssistant:
             return ("No sites registered yet." if not sites else "Registered sites:\n" + "\n".join(f"{s['site_id']} — {s['site_name']} ({s['status']})" for s in sites)), state
         if not site:
             state["awaiting"] = "site_id"
+            state["pending_message"] = msg
             return "Which site should I use? Please provide its site ID.", state
         state["site_id"] = site
         if re.search(r'show checks|checklist|missing|pending|failed|status|progress', msg, re.I):

@@ -4,15 +4,30 @@
 **Course:** BITS Pilani WILP — Conversational AI (AIMLCZG521)  
 **Development environment:** BITS Prayogshala (execution evidence still to be captured)
 
-The assignment requires exactly four members, demonstrable technical ownership, repository evidence and an individual video demonstration. Names and registration numbers below were supplied by the group. Technical ownership, coordinator designation, commit IDs, timestamps, challenges and signatures must be completed from actual team activity.
+The assignment requires exactly four members, demonstrable technical ownership, repository evidence and an individual video demonstration. Names and registration numbers below were supplied by the group.
 
-| Member | Registration number | Coordinator | Owned module/files/tasks | Commit ID(s) | Video timestamp | Challenge and resolution |
-|---|---|---|---|---|---|---|
-| Aryan Jain | 2025AB05273 | To confirm | [Complete from actual work] | [Actual commit] | [mm:ss–mm:ss] | [Actual challenge/resolution] |
-| Ravi Singh Bhadauria | 2025AB05247 | To confirm | [Complete from actual work] | [Actual commit] | [mm:ss–mm:ss] | [Actual challenge/resolution] |
-| HARISHANKAR JALAN | 2025AA05904 | To confirm | [Complete from actual work] | [Actual commit] | [mm:ss–mm:ss] | [Actual challenge/resolution] |
-| Khan Nabeel Aijazullah | 2025AA05942 | To confirm | [Complete from actual work] | [Actual commit] | [mm:ss–mm:ss] | [Actual challenge/resolution] |
+## Proposed equal technical allocation
+
+The following is a balanced work plan, not a claim that the work has already been completed by these members. Each member should implement and understand their assigned module, add or maintain its focused tests, make their own traceable commits, and demonstrate it in the recording. Update the table with actual ownership and outcomes after the team confirms and completes the work.
+
+| Member | Registration number | Planned module and files/functions | Focused validation/evidence | Actual challenge and resolution |
+|---|---|---|---|---|
+| Aryan Jain | 2025AB05273 | Streamlit interface: `app.py` site registration, checklist editor, status view and chat UI | Demonstrate site registration, status display and check update through the running interface; record UI evidence | [Complete from actual work] |
+| Ravi Singh Bhadauria | 2025AB05247 | Dialogue management: `InspectionAssistant.reply` in `src/assistant.py`, including intent routing, conversation context and clarification | Run multi-turn, missing-site clarification and approval-follow-up tests; explain state handling | [Complete from actual work] |
+| HARISHANKAR JALAN | 2025AA05904 | Persistence and input validation: database initialization/connection in `src/assistant.py` and helpers in `src/utils.py` | Demonstrate record creation, duplicate/invalid input handling and persistence tests | [Complete from actual work] |
+| Khan Nabeel Aijazullah | 2025AA05942 | Inspection workflow rules and synthetic scenarios: `create_site`, `update_check`, `evaluate`, `commission` in `src/assistant.py`, plus `src/seeding.py` | Demonstrate evidence enforcement, blocked/eligible commissioning and synthetic seeder tests; explain simulation boundary | [Complete from actual work] |
+
+Each member should add their own focused test/evidence for the assigned module. The work split is approximately equal by module responsibility; the team should adjust it if actual implementation effort differs.
+
+## Individual evidence to complete
+
+| Member | Coordinator | Actual owned files/tasks | Commit ID(s) | Video timestamp | Signature/date |
+|---|---|---|---|---|---|
+| Aryan Jain | [Coordinator to confirm] | [Confirm actual work] | [Actual commit] | [mm:ss–mm:ss] | [Complete] |
+| Ravi Singh Bhadauria | [Coordinator to confirm] | [Confirm actual work] | [Actual commit] | [mm:ss–mm:ss] | [Complete] |
+| HARISHANKAR JALAN | [Coordinator to confirm] | [Confirm actual work] | [Actual commit] | [mm:ss–mm:ss] | [Complete] |
+| Khan Nabeel Aijazullah | [Coordinator to confirm] | [Confirm actual work] | [Actual commit] | [mm:ss–mm:ss] | [Complete] |
 
 **Coordinator:** Not yet confirmed by the group. Designate one of the four members before submission.
 
-Do not claim a contribution, commit, signature, coordinator designation or recording timestamp until the group confirms it and it can be verified. Each member must explain and execute their own module in the 12–20 minute Microsoft Stream recording.
+Do not present the proposed allocation as completed contribution evidence. Do not invent commit IDs, signatures, coordinator designation, challenges/resolutions or recording timestamps. Each member must explain and execute their own module in the 12–20 minute Microsoft Stream recording.
