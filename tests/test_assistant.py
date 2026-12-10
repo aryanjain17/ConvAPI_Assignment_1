@@ -1,5 +1,13 @@
 import pytest
 from src.assistant import InspectionAssistant, REQUIRED_CHECKS
+from src.seeding import seed_demo_data
+from src.utils import (
+    connect_database,
+    has_evidence,
+    is_valid_check_status,
+    is_valid_site_id,
+    normalize_site_id,
+)
 
 @pytest.fixture
 def bot(tmp_path):
@@ -53,3 +61,52 @@ def test_approval_followup_uses_prior_site_context(bot):
     answer, state = bot.reply("approve by Demo Supervisor", state)
     assert "approval identity" in prompt.lower()
     assert "SOLAR-001" in answer and "NOT eligible" in answer
+
+def test_validation_and_connection_helpers(tmp_path):
+    assert normalize_site_id(" solar-001 ") == "SOLAR-001"
+    assert is_valid_site_id("solar-001")
+    assert not is_valid_site_id("x")
+    assert is_valid_check_status(" pass ")
+    assert not is_valid_check_status("DONE")
+    assert has_evidence(" REPORT-1 ")
+    assert not has_evidence("  ")
+
+    with connect_database(tmp_path / "helper.db") as connection:
+        row = connection.execute("SELECT 1 AS value").fetchone()
+        assert row["value"] == 1
+
+def test_demo_seeding_is_idempotent_and_covers_all_scenarios(bot):
+    assert seed_demo_data(bot.db_path) == 3
+    assert seed_demo_data(bot.db_path) == 0
+
+    outcomes = {
+        site["site_id"]: bot.evaluate(site["site_id"])
+        for site in bot.list_sites()
+    }
+    assert outcomes["DEMO-PASS"]["eligible"]
+    assert not outcomes["DEMO-FAIL"]["eligible"]
+    assert outcomes["DEMO-FAIL"]["failed"]
+    assert not outcomes["DEMO-PEND"]["eligible"]
+    assert outcomes["DEMO-PEND"]["missing"]
+
+def test_demo_seeding_does_not_overwrite_existing_site(bot):
+    bot.create_site("DEMO-PASS", "Existing Site")
+    check_id = REQUIRED_CHECKS[0][0]
+    bot.update_check("DEMO-PASS", check_id, "FAIL", "EXISTING-EVIDENCE")
+
+    assert seed_demo_data(bot.db_path) == 2
+    site = next(site for site in bot.list_sites() if site["site_id"] == "DEMO-PASS")
+    check = next(row for row in bot.checks("DEMO-PASS") if row["check_id"] == check_id)
+    assert site["site_name"] == "Existing Site"
+    assert check["status"] == "FAIL"
+    assert check["evidence"] == "EXISTING-EVIDENCE"
+
+def test_commissioning_blocked_by_failed_check(bot):
+    bot.create_site("SOLAR-001", "North Ridge")
+    for check_id, _ in REQUIRED_CHECKS:
+        assert bot.update_check("SOLAR-001", check_id, "PASS", f"EVID-{check_id}")[0]
+    assert bot.update_check("SOLAR-001", REQUIRED_CHECKS[0][0], "FAIL", "FAIL-REPORT")[0]
+
+    ok, message = bot.commission("SOLAR-001", "Inspector")
+    assert not ok
+    assert "NOT eligible" in message

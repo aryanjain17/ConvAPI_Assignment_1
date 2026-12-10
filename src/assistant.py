@@ -2,9 +2,18 @@
 Uses synthetic demonstration records only; no real site data is included.
 """
 from __future__ import annotations
-import re, sqlite3
+import re
+import sqlite3
 from pathlib import Path
 from typing import Optional
+
+from src.utils import (
+    connect_database,
+    has_evidence,
+    is_valid_check_status,
+    is_valid_site_id,
+    normalize_site_id,
+)
 
 DB_PATH = Path(__file__).resolve().parent.parent / "inspection.db"
 REQUIRED_CHECKS = [
@@ -17,14 +26,15 @@ REQUIRED_CHECKS = [
 ]
 
 class InspectionAssistant:
+    """Manage inspection records and commissioning validation."""
+
     def __init__(self, db_path: Path | str = DB_PATH):
         self.db_path = str(db_path)
         self._init_db()
 
-    def _connect(self):
-        con = sqlite3.connect(self.db_path)
-        con.row_factory = sqlite3.Row
-        return con
+    def _connect(self) -> sqlite3.Connection:
+        """Open a configured connection to this assistant's database."""
+        return connect_database(self.db_path)
 
     def _init_db(self):
         with self._connect() as c:
@@ -37,8 +47,8 @@ class InspectionAssistant:
                 PRIMARY KEY(site_id, check_id), FOREIGN KEY(site_id) REFERENCES sites(site_id))''')
 
     def create_site(self, site_id: str, site_name: str):
-        site_id = site_id.strip().upper()
-        if not re.fullmatch(r'[A-Z0-9_-]{3,30}', site_id):
+        site_id = normalize_site_id(site_id)
+        if not is_valid_site_id(site_id):
             return False, "Invalid site ID. Use 3–30 letters, numbers, hyphens or underscores."
         if not site_name.strip():
             return False, "Site name cannot be empty."
@@ -65,10 +75,11 @@ class InspectionAssistant:
             return [dict(r) for r in c.execute("SELECT * FROM checks WHERE site_id=? ORDER BY check_id", (site_id,))]
 
     def update_check(self, site_id: str, check_id: str, status: str, evidence: str = "", updated_by: str = "operator"):
-        site_id, check_id, status = site_id.strip().upper(), check_id.strip().lower(), status.strip().upper()
-        if status not in {"PASS", "FAIL", "PENDING"}:
+        site_id, check_id = normalize_site_id(site_id), check_id.strip().lower()
+        status = status.strip().upper()
+        if not is_valid_check_status(status):
             return False, "Status must be PASS, FAIL or PENDING."
-        if status == "PASS" and not evidence.strip():
+        if status == "PASS" and not has_evidence(evidence):
             return False, "Evidence is mandatory before a check can be marked PASS. Provide an evidence reference."
         with self._connect() as c:
             cur = c.execute("UPDATE checks SET status=?, evidence=?, updated_by=? WHERE site_id=? AND check_id=?",
@@ -78,12 +89,12 @@ class InspectionAssistant:
             c.execute("UPDATE sites SET commissioned=0, status='UNDER_REVIEW' WHERE site_id=?", (site_id,))
         return True, f"Updated {check_id} to {status} for {site_id}."
 
-    def evaluate(self, site_id: str):
-        site_id = site_id.strip().upper()
+    def evaluate(self, site_id: str) -> dict:
+        site_id = normalize_site_id(site_id)
         if not self._site_exists(site_id):
             return {"exists": False, "message": f"Site {site_id} was not found."}
         rows = self.checks(site_id)
-        missing = [r for r in rows if r['status'] != 'PASS' or not r['evidence']]
+        missing = [r for r in rows if r["status"] != "PASS" or not r["evidence"]]
         failed = [r for r in rows if r['status'] == 'FAIL']
         eligible = len(rows) == len(REQUIRED_CHECKS) and not missing and not failed
         return {"exists": True, "site_id": site_id, "total": len(rows), "passed": len(rows)-len(missing),

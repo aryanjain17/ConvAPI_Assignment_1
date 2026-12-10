@@ -21,6 +21,8 @@ flowchart TD
 ## Modules
 - `app.py`: Streamlit interface, chat history, forms, status dashboard.
 - `src/assistant.py`: dialogue manager, SQLite persistence, checklist validation and commissioning gate.
+- `src/utils.py`: shared validation and SQLite connection helpers.
+- `src/seeding.py`: opt-in synthetic inspection data seeder; existing sites are never changed.
 - `tests/test_assistant.py`: automated functional and negative tests.
 
 ## Prerequisites and setup
@@ -38,6 +40,8 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 The local SQLite database `inspection.db` is created automatically beside the project root on first use. Do not commit the database if it contains non-synthetic site data.
+
+To add the synthetic passed, failed, and pending examples to a database explicitly, call `seed_demo_data()` from `src.seeding`. It adds only missing demo sites and can safely be run more than once.
 
 ## Tests
 ```bash
