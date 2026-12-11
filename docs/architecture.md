@@ -59,7 +59,6 @@ ConvAPI_Assignment_1/
   docs/architecture.md           Architecture, interfaces and metrics
   report/
     Group_67_A1_PhaseI_Report.pdf
-    Group_67_A1_PhaseI_Report_DRAFT.pdf
     report_content.md            Earlier working draft
   README.md                      Setup and reproduction instructions
   requirements.txt               Python dependencies

@@ -2,6 +2,7 @@
 
 **Project:** Renewable-Energy Installation Inspection and Commissioning Assistant  
 **Course:** BITS Pilani WILP — Conversational AI (AIMLCZG521)  
+**Coordinator:** Aryan Jain  
 **Development environment:** BITS Prayogshala (execution evidence still to be captured)
 
 The assignment requires exactly four members, demonstrable technical ownership, repository evidence and an individual video demonstration. Names and registration numbers below were supplied by the group.
@@ -21,15 +22,11 @@ Each member should add their own focused test/evidence for the assigned module. 
 
 ## Individual evidence to complete
 
-| Member | Coordinator | Actual owned files/tasks | Commit ID(s) | Video timestamp | Signature/date |
-|---|---|---|---|---|---|
-| Aryan Jain | [Coordinator to confirm] | [Confirm actual work] | [Actual commit] | 00:00–02:35 | [Complete] |
-| Ravi Singh Bhadauria | [Coordinator to confirm] | [Confirm actual work] | [Actual commit] | 02:36–05:57 | [Complete] |
-| HARISHANKAR JALAN | [Coordinator to confirm] | [Confirm actual work] | [Actual commit] | 05:58–09:00 | [Complete] |
-| Khan Nabeel Aijazullah | [Coordinator to confirm] | [Confirm actual work] | [Actual commit] | 09:00–14:01 | [Complete] |
+The timestamps and commit references were supplied by the group. The components below are planned demonstrations; actual ownership and recording content have not been independently verified. Commit references alone do not establish ownership. `cb7911e` was supplied in a screenshot but was not found in the local Git history reviewed.
 
-**Coordinator:** Not yet confirmed by the group. Designate one of the four members before submission.
-
-The timestamps were supplied by the group. Verify faculty playback access and the actual recording duration.
-
-Do not present the proposed allocation as completed contribution evidence. Do not invent commit IDs, signatures, coordinator designation or challenges/resolutions. Each member must explain and execute their own module in the 12–20 minute Microsoft Stream recording.
+| Member | Actual owned files/tasks | Supplied commit reference(s) | Video timestamp | Demonstrated component (planned) | Repository evidence | Signature/date |
+|---|---|---|---|---|---|---|
+| Aryan Jain | [Confirm actual work] | `a34bc27` | 00:00–02:35 | Site registration, checklist update and status display | `app.py` | [Complete] |
+| Ravi Singh Bhadauria | [Confirm actual work] | `9ac65b5`, `05631c5`, `3122bbd`, `46499e2` | 02:36–05:57 | Multi-turn conversation and missing-site clarification | `src/assistant.py`, `tests/test_assistant.py` | [Complete] |
+| HARISHANKAR JALAN | [Confirm actual work] | `1f05811` | 05:58–09:00 | Record creation, input validation and persistence | `src/assistant.py`, `src/utils.py` | [Complete] |
+| Khan Nabeel Aijazullah | [Confirm actual work] | `cb7911e` | 09:00–14:01 | Evidence enforcement and blocked or eligible commissioning | `src/assistant.py`, `src/seeding.py` | [Complete] |
