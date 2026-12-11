@@ -2,6 +2,8 @@
 ## Assignment 1 — Phase I: System Design and Core Implementation
 ### Group 67: Renewable-Energy Installation Inspection and Commissioning Assistant
 
+**Report source note:** This Markdown is an earlier working draft. The current ordered submission report, including its architecture diagram, screenshot pages, contribution timestamps and clickable links, is `Group_67_A1_PhaseI_Report.pdf`. Do not regenerate the PDF from this draft without incorporating those updates.
+
 **Group members:**
 1. Aryan Jain — 2025AB05273
 2. Ravi Singh Bhadauria — 2025AB05247
@@ -9,6 +11,11 @@
 4. Khan Nabeel Aijazullah — 2025AA05942
 
 **GitHub repository:** https://github.com/aryanjain17/ConvAPI_Assignment_1
+**Streamlit application:** https://conversationaiassignmentgroup67.streamlit.app/
+**Microsoft Stream recording:** [Open the group recording](../STREAM_LINK.txt) (the group must verify duration and faculty playback access).
+
+**Commit references supplied in the GitHub screenshot:** Aryan / `aryanjain17`: `a34bc27`; Ravi / `BhadauriaR`: `9ac65b5`, `05631c5`, `3122bbd`, `46499e2`; Harishankar / `2025aa05904`: `1f05811`; Khan / `2025AA05942`: `cb7911e` (visible in the supplied screenshot; not present in the current local Git history). Confirm individual work, challenges and video timestamps with each member; commit references alone do not establish all contributions.
+
 **Development environment specified by the group:** BITS Prayogshala. Prayogshala execution, screenshots and logs remain to be captured. **Coordinator:** to be confirmed by the group.
 
 **Submission status:** Draft technical report and runnable prototype. Complete the marked team, Prayogshala, repository and recording evidence before LMS submission.
@@ -120,12 +127,12 @@ Use approved standards and installation documents as a controlled RAG corpus. Pr
 ## 11. Four-member contribution matrix
 | Member | Registration no. | Technical module / owned tasks | Files / actual commits | Video timestamp |
 |---|---|---|---|---|
-| Aryan Jain | 2025AB05273 | [Confirm actual ownership] | [Actual files/commit] | [mm:ss–mm:ss] |
-| Ravi Singh Bhadauria | 2025AB05247 | [Confirm actual ownership] | [Actual files/commit] | [mm:ss–mm:ss] |
-| HARISHANKAR JALAN | 2025AA05904 | [Confirm actual ownership] | [Actual files/commit] | [mm:ss–mm:ss] |
-| Khan Nabeel Aijazullah | 2025AA05942 | [Confirm actual ownership] | [Actual files/commit] | [mm:ss–mm:ss] |
+| Aryan Jain | 2025AB05273 | [Confirm actual ownership] | [Actual files/commit] | 00:00–02:35 |
+| Ravi Singh Bhadauria | 2025AB05247 | [Confirm actual ownership] | [Actual files/commit] | 02:36–05:57 |
+| HARISHANKAR JALAN | 2025AA05904 | [Confirm actual ownership] | [Actual files/commit] | 05:58–09:00 |
+| Khan Nabeel Aijazullah | 2025AA05942 | [Confirm actual ownership] | [Actual files/commit] | 09:00–14:01 |
 
-The group coordinator has not yet been designated. Confirm one member before submission. The four members must make genuine technical contributions and demonstrate their own files/functions in the 12–20 minute Microsoft Stream recording. Do not fill this table with invented work, commits or timestamps.
+Timestamps were supplied by the group. The group coordinator has not yet been designated. Confirm one member before submission. The four members must make genuine technical contributions and demonstrate their own files/functions in the 12–20 minute Microsoft Stream recording. Do not fill the other fields with invented work or commits.
 
 ## 12. Reproduction and submission checklist
 - [ ] Run `pip install -r requirements.txt` in BITS Prayogshala and record the environment details.

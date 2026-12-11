@@ -23,11 +23,13 @@ Each member should add their own focused test/evidence for the assigned module. 
 
 | Member | Coordinator | Actual owned files/tasks | Commit ID(s) | Video timestamp | Signature/date |
 |---|---|---|---|---|---|
-| Aryan Jain | [Coordinator to confirm] | [Confirm actual work] | [Actual commit] | [mm:ss–mm:ss] | [Complete] |
-| Ravi Singh Bhadauria | [Coordinator to confirm] | [Confirm actual work] | [Actual commit] | [mm:ss–mm:ss] | [Complete] |
-| HARISHANKAR JALAN | [Coordinator to confirm] | [Confirm actual work] | [Actual commit] | [mm:ss–mm:ss] | [Complete] |
-| Khan Nabeel Aijazullah | [Coordinator to confirm] | [Confirm actual work] | [Actual commit] | [mm:ss–mm:ss] | [Complete] |
+| Aryan Jain | [Coordinator to confirm] | [Confirm actual work] | [Actual commit] | 00:00–02:35 | [Complete] |
+| Ravi Singh Bhadauria | [Coordinator to confirm] | [Confirm actual work] | [Actual commit] | 02:36–05:57 | [Complete] |
+| HARISHANKAR JALAN | [Coordinator to confirm] | [Confirm actual work] | [Actual commit] | 05:58–09:00 | [Complete] |
+| Khan Nabeel Aijazullah | [Coordinator to confirm] | [Confirm actual work] | [Actual commit] | 09:00–14:01 | [Complete] |
 
 **Coordinator:** Not yet confirmed by the group. Designate one of the four members before submission.
 
-Do not present the proposed allocation as completed contribution evidence. Do not invent commit IDs, signatures, coordinator designation, challenges/resolutions or recording timestamps. Each member must explain and execute their own module in the 12–20 minute Microsoft Stream recording.
+The timestamps were supplied by the group. Verify faculty playback access and the actual recording duration.
+
+Do not present the proposed allocation as completed contribution evidence. Do not invent commit IDs, signatures, coordinator designation or challenges/resolutions. Each member must explain and execute their own module in the 12–20 minute Microsoft Stream recording.

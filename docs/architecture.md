@@ -44,6 +44,33 @@ sequenceDiagram
 - `sites(site_id, site_name, status, commissioned)`
 - `checks(site_id, check_id, description, status, evidence, updated_by)`
 
+## Project structure
+```text
+ConvAPI_Assignment_1/
+  app.py                         Streamlit interface
+  src/
+    assistant.py                 Dialogue, checklist and commissioning logic
+    utils.py                     Validation and database connection helpers
+    seeding.py                   Synthetic demonstration records
+    __init__.py
+  tests/
+    conftest.py
+    test_assistant.py            Functional and negative tests
+  docs/architecture.md           Architecture, interfaces and metrics
+  report/
+    Group_67_A1_PhaseI_Report.pdf
+    Group_67_A1_PhaseI_Report_DRAFT.pdf
+    report_content.md            Earlier working draft
+  README.md                      Setup and reproduction instructions
+  requirements.txt               Python dependencies
+  .env.example                   Environment prerequisites
+  .gitignore                     Ignored local files
+  .gitattributes                 PDF binary handling
+  CONTRIBUTIONS.md               Proposed ownership and video timestamps
+  STREAM_LINK.txt                Recording link and timestamps
+  inspection.db                  Local runtime database; ignored by Git
+```
+
 ## Commissioning invariant
 Commissioning is eligible only if all six configured mandatory checks exist, each status is `PASS`, and each has a non-empty evidence reference. An approval identity is also required. The state change is explicitly a simulation in this Phase I prototype.
 
