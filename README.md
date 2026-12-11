@@ -3,7 +3,12 @@
 **Course:** BITS Pilani WILP, Conversational AI (AIMLCZG521)  
 **Assessment:** Assignment 1 — Phase I  
 **Status:** Runnable academic prototype; execution evidence must be captured in BITS Prayogshala.
+
 **Repository:** https://github.com/aryanjain17/ConvAPI_Assignment_1
+
+**Deployed application:** https://conversationaiassignmentgroup67.streamlit.app/
+
+**Recording:** [Microsoft Stream link and timestamps](STREAM_LINK.txt)
 
 ## Purpose
 A context-aware conversational workflow that tracks mandatory renewable-energy installation checks and prevents a site from being marked commissioned while any mandatory check is pending, failed, or lacks evidence. The current demonstration dataset is synthetic.
@@ -13,6 +18,7 @@ A context-aware conversational workflow that tracks mandatory renewable-energy i
 flowchart TD
  U[Inspector / Engineer] --> UI[Streamlit Chat + Forms]
  UI --> DM[Dialogue Manager / Session Context]
+ UI -->|Forms| BL[Application & Validation Logic]
  DM --> BL[Application & Validation Logic]
  BL --> DB[(SQLite: Sites and Checks)]
  BL --> RESP[Status / Clarification / Gate Decision]
@@ -28,25 +34,26 @@ flowchart TD
 
 ## Prerequisites and setup
 Python 3.10+ recommended. Streamlit 1.54+ is required for the current full-width layout API.
+No model, external API credentials, or environment variables are required for Phase I; see [`.env.example`](.env.example).
 
 ```bash
 python -m venv .venv
-# Windows: .venv\\Scripts\\activate
+# Windows PowerShell: .\.venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ## Run
 ```bash
 streamlit run app.py
 ```
-The local SQLite database `inspection.db` is created automatically beside the project root on first use. Do not commit the database if it contains non-synthetic site data.
+The local SQLite database `inspection.db` is created automatically in the project root on first use and is ignored by Git. Do not commit the database or confidential site data.
 
 Use **Load synthetic demo scenarios** in the sidebar to add the passed, failed, and pending examples. The operation adds only missing demo site IDs and never overwrites existing site records. The dashboard shows their check counts and details. The same operation is available programmatically through `seed_demo_data()` in `src.seeding`.
 
 ## Tests
 ```bash
-pytest -q
+python -m pytest -q
 ```
 The tests cover site creation, mandatory-check validation, commissioning gates, synthetic-data seeding, multi-turn context, and recovery after a missing-site clarification. Record the actual terminal output and environment versions from BITS Prayogshala in the report/evidence package; local tests do not establish that environment requirement.
 
@@ -62,6 +69,8 @@ The tests cover site creation, mandatory-check validation, commissioning gates, 
 - `Show checks for SOLAR-001`
 - `Commission SOLAR-001`
 - `Approve by Demo Supervisor` (after the approval prompt)
+
+An approval requires a name and applies to the site for which commissioning was requested. If the active site changes, request commissioning again.
 
 ## Safety and scope limitations
 This software is a coursework prototype, not a certified electrical inspection tool. It does not interpret electrical measurements, verify the authenticity of uploaded evidence, provide engineering advice, or issue a legally valid commissioning certificate. The six checklist items are illustrative and must be reviewed by a qualified domain expert against the applicable approved project specifications and standards before any real-world use. Commissioning is explicitly labelled simulated. No external tools or physical equipment are actuated.
@@ -88,7 +97,7 @@ Evaluation metrics and their Phase I acceptance thresholds are defined in [`docs
 | HARISHANKAR JALAN | 2025AA05904 |
 | Khan Nabeel Aijazullah | 2025AA05942 |
 
-Development environment required by the assignment: **BITS Prayogshala**. The group has not yet supplied a confirmed coordinator designation or verified individual module ownership. See `CONTRIBUTIONS.md`; complete it using actual work, commits and video timestamps. Do not treat the current starter-code layout as proof that every member has completed an individual contribution.
+**Coordinator:** Aryan Jain. The development environment required by the assignment is **BITS Prayogshala**. Individual module ownership remains to be verified; see [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for the proposed allocation, supplied commit references and video timestamps.
 
 ## Phase II continuity plan
 Extend the same repository with standards-based RAG using approved documents, passage-level citations, image-assisted inspection support, defect prioritisation, and approval-controlled commissioning. Preserve the Phase I baseline with Git tag `assignment-1`.

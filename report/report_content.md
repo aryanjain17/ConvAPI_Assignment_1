@@ -16,7 +16,7 @@
 
 **Commit references supplied in the GitHub screenshot:** Aryan / `aryanjain17`: `a34bc27`; Ravi / `BhadauriaR`: `9ac65b5`, `05631c5`, `3122bbd`, `46499e2`; Harishankar / `2025aa05904`: `1f05811`; Khan / `2025AA05942`: `cb7911e` (visible in the supplied screenshot; not present in the current local Git history). Confirm individual work, challenges and video timestamps with each member; commit references alone do not establish all contributions.
 
-**Development environment specified by the group:** BITS Prayogshala. Prayogshala execution, screenshots and logs remain to be captured. **Coordinator:** to be confirmed by the group.
+**Development environment specified by the group:** BITS Prayogshala. Prayogshala execution, screenshots and logs remain to be captured. **Coordinator:** Aryan Jain.
 
 **Submission status:** Draft technical report and runnable prototype. Complete the marked team, Prayogshala, repository and recording evidence before LMS submission.
 
@@ -132,7 +132,7 @@ Use approved standards and installation documents as a controlled RAG corpus. Pr
 | HARISHANKAR JALAN | 2025AA05904 | [Confirm actual ownership] | [Actual files/commit] | 05:58–09:00 |
 | Khan Nabeel Aijazullah | 2025AA05942 | [Confirm actual ownership] | [Actual files/commit] | 09:00–14:01 |
 
-Timestamps were supplied by the group. The group coordinator has not yet been designated. Confirm one member before submission. The four members must make genuine technical contributions and demonstrate their own files/functions in the 12–20 minute Microsoft Stream recording. Do not fill the other fields with invented work or commits.
+Timestamps were supplied by the group. The four members must make genuine technical contributions and demonstrate their own files/functions in the 12–20 minute Microsoft Stream recording. Do not fill the other fields with invented work or commits.
 
 ## 12. Reproduction and submission checklist
 - [ ] Run `pip install -r requirements.txt` in BITS Prayogshala and record the environment details.
@@ -140,7 +140,7 @@ Timestamps were supplied by the group. The group coordinator has not yet been de
 - [ ] Run `streamlit run app.py`; capture startup and five use cases plus two negative cases.
 - [ ] Record Python, Streamlit, pandas and pytest versions.
 - [x] Add the four member names and registration numbers supplied by the group.
-- [ ] Confirm the group coordinator and record each member’s actual owned files/tasks, commits and signatures.
+- [ ] Record each member’s actual owned files/tasks, commits and signatures.
 - [ ] Push source to GitHub, verify commit history and create tag `assignment-1`.
 - [ ] Record 12–20 minute screen-and-voice demonstration; test Stream access.
 - [ ] Add working GitHub and Stream URLs.

@@ -2,6 +2,7 @@
 Uses synthetic demonstration records only; no real site data is included.
 """
 from __future__ import annotations
+from contextlib import closing
 import re
 import sqlite3
 from pathlib import Path
@@ -37,7 +38,7 @@ class InspectionAssistant:
         return connect_database(self.db_path)
 
     def _init_db(self):
-        with self._connect() as c:
+        with closing(self._connect()) as c, c:
             c.execute('''CREATE TABLE IF NOT EXISTS sites (
                 site_id TEXT PRIMARY KEY, site_name TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'UNDER_REVIEW',
                 commissioned INTEGER NOT NULL DEFAULT 0)''')
@@ -53,7 +54,7 @@ class InspectionAssistant:
         if not site_name.strip():
             return False, "Site name cannot be empty."
         try:
-            with self._connect() as c:
+            with closing(self._connect()) as c, c:
                 c.execute("INSERT INTO sites(site_id, site_name) VALUES (?, ?)", (site_id, site_name.strip()))
                 c.executemany("INSERT INTO checks(site_id, check_id, description) VALUES (?, ?, ?)",
                               [(site_id, k, d) for k, d in REQUIRED_CHECKS])
@@ -62,16 +63,16 @@ class InspectionAssistant:
             return False, f"Site {site_id} already exists. No duplicate record was created."
 
     def list_sites(self):
-        with self._connect() as c:
+        with closing(self._connect()) as c, c:
             return [dict(r) for r in c.execute("SELECT * FROM sites ORDER BY site_id")]
 
     def _site_exists(self, site_id):
-        with self._connect() as c:
+        with closing(self._connect()) as c, c:
             return c.execute("SELECT 1 FROM sites WHERE site_id=?", (site_id.upper(),)).fetchone() is not None
 
     def checks(self, site_id: str):
         site_id = site_id.strip().upper()
-        with self._connect() as c:
+        with closing(self._connect()) as c, c:
             return [dict(r) for r in c.execute("SELECT * FROM checks WHERE site_id=? ORDER BY check_id", (site_id,))]
 
     def update_check(self, site_id: str, check_id: str, status: str, evidence: str = "", updated_by: str = "operator"):
@@ -81,7 +82,7 @@ class InspectionAssistant:
             return False, "Status must be PASS, FAIL or PENDING."
         if status == "PASS" and not has_evidence(evidence):
             return False, "Evidence is mandatory before a check can be marked PASS. Provide an evidence reference."
-        with self._connect() as c:
+        with closing(self._connect()) as c, c:
             cur = c.execute("UPDATE checks SET status=?, evidence=?, updated_by=? WHERE site_id=? AND check_id=?",
                             (status, evidence.strip() or None, updated_by, site_id, check_id))
             if cur.rowcount == 0:
@@ -102,14 +103,15 @@ class InspectionAssistant:
                 "message": "Eligible for commissioning review." if eligible else "NOT eligible: mandatory checks or evidence remain incomplete."}
 
     def commission(self, site_id: str, approved_by: Optional[str] = None):
+        site_id = normalize_site_id(site_id)
         result = self.evaluate(site_id)
         if not result["exists"]: return False, result["message"]
         if not result["eligible"]:
             return False, f"{site_id.upper()}: " + result["message"] + " Resolve all pending/failed checks and attach evidence first."
         if not approved_by or not approved_by.strip():
             return False, "Approval identity is required. No commissioning action was performed."
-        with self._connect() as c:
-            c.execute("UPDATE sites SET commissioned=1, status='COMMISSIONED' WHERE site_id=?", (site_id.upper(),))
+        with closing(self._connect()) as c, c:
+            c.execute("UPDATE sites SET commissioned=1, status='COMMISSIONED' WHERE site_id=?", (site_id,))
         return True, f"SIMULATED commissioning recorded for {site_id} by {approved_by}. This is a demo workflow, not a real-world electrical approval."
 
     def reply(self, message: str, state: dict):
@@ -117,7 +119,7 @@ class InspectionAssistant:
         msg = message.strip()
         if not msg:
             return "Please enter a request. For example: 'check status for SOLAR-001'.", state
-        m = re.search(r'(?:\bFOR\s+|\bSITE\s+|\bCOMMISSION\s+)([A-Z][A-Z0-9_\-]{2,29})', msg.upper())
+        m = re.search(r'(?:\bFOR\s+|\bSITE\s+|\bCOMMISSION\s+)([A-Z0-9_-]{3,30})(?![A-Z0-9_-])', msg.upper())
         site = m.group(1) if m else state.get("site_id")
         if state.get("awaiting") == "site_id" and not m:
             candidate = normalize_site_id(msg)
@@ -163,16 +165,26 @@ class InspectionAssistant:
             res = self.evaluate(site)
             lines = [f"{r['check_id']}: {r['status']} | evidence: {r['evidence'] or 'NOT PROVIDED'}" for r in rows]
             return f"{site}: {res['passed']}/{res['total']} checks complete. {res['message']}\n" + "\n".join(lines), state
-        if re.search(r'commission', msg, re.I):
-            if not re.search(r'approve|approved by', msg, re.I):
-                state["awaiting"] = "approval"
-                return "Commissioning requires explicit approval identity. If you are authorised, reply 'approve by [name]'.", state
-            who = re.sub(r'.*?(?:approve(?:d)?\s+by)\s+', '', msg, flags=re.I).strip()
-            ok, answer = self.commission(site, who)
-            return answer, state
-        if re.search(r'approve by', msg, re.I) and state.get("awaiting") == "approval":
-            who = re.sub(r'.*?approve\s+by\s+', '', msg, flags=re.I).strip()
+        if re.match(r'^approv(?:e|ed)\s+by\b', msg, re.I) and state.get("awaiting") == "approval":
+            if state.get("approval_site_id") != site:
+                state.pop("awaiting", None)
+                state.pop("approval_site_id", None)
+                return "The active site changed. Request commissioning again for the intended site.", state
+            approval = re.fullmatch(r'approv(?:e|ed)\s+by\s+(.+?)\s*', msg, re.I)
+            if not approval:
+                return "Approval identity is required. Reply 'approve by [name]'.", state
             state.pop("awaiting", None)
-            ok, answer = self.commission(site, who)
+            state.pop("approval_site_id", None)
+            ok, answer = self.commission(site, approval.group(1))
+            return answer, state
+        if re.search(r'commission', msg, re.I):
+            approval = re.search(r'\bapprov(?:e|ed)\s+by\s+(.+?)\s*$', msg, re.I)
+            if not approval:
+                state["awaiting"] = "approval"
+                state["approval_site_id"] = site
+                return "Commissioning requires explicit approval identity. If you are authorised, reply 'approve by [name]'.", state
+            state.pop("awaiting", None)
+            state.pop("approval_site_id", None)
+            ok, answer = self.commission(site, approval.group(1))
             return answer, state
         return ("I can create a site, list sites, show a checklist/status, update a check through the structured form, or evaluate commissioning. What would you like to do?"), state

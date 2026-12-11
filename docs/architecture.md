@@ -5,6 +5,7 @@
 flowchart LR
     Inspector --> Streamlit
     Streamlit --> Dialogue
+    Streamlit -->|Forms| Service
     Dialogue --> Service
     Service --> SQLite
     Service --> Response
@@ -20,13 +21,20 @@ sequenceDiagram
     participant Logic as InspectionAssistant service methods
     participant DB as SQLite
     User->>UI: Chat request or structured form action
-    UI->>DM: Text + session dialogue state
-    DM->>DM: Match intent; reuse context or request missing site ID
-    DM->>Logic: Call site, checklist, or commissioning operation
-    Logic->>DB: Validate and read/write parameterized records
-    DB-->>Logic: Persisted state / query results
-    Logic-->>DM: Explicit result (rejected / eligible / simulated)
-    DM-->>UI: Response + updated dialogue state
+    alt Chat request
+        UI->>DM: Text + session dialogue state
+        DM->>DM: Match intent; reuse context or request missing site ID
+        DM->>Logic: Call site, checklist, or commissioning operation
+        Logic->>DB: Validate and read/write parameterized records
+        DB-->>Logic: Persisted state / query results
+        Logic-->>DM: Explicit result (rejected / eligible / simulated)
+        DM-->>UI: Response + updated dialogue state
+    else Structured form action
+        UI->>Logic: Call site, checklist, or commissioning operation
+        Logic->>DB: Validate and read/write parameterized records
+        DB-->>Logic: Persisted state / query results
+        Logic-->>UI: Explicit result
+    end
     UI-->>User: Render response and current checklist
 ```
 
@@ -71,7 +79,7 @@ ConvAPI_Assignment_1/
 ```
 
 ## Commissioning invariant
-Commissioning is eligible only if all six configured mandatory checks exist, each status is `PASS`, and each has a non-empty evidence reference. An approval identity is also required. The state change is explicitly a simulation in this Phase I prototype.
+Commissioning is eligible only if all six configured mandatory checks exist, each status is `PASS`, and each has a non-empty evidence reference. An approval identity is also required. A conversational approval applies only to the site for which it was requested; if the active site changes, the user must request commissioning again. The state change is explicitly a simulation in this Phase I prototype.
 
 ## Evaluation metrics and acceptance thresholds
 | Metric | Measurement | Phase I acceptance threshold | Rationale |
