@@ -8,7 +8,9 @@
 
 **Deployed application:** https://conversationaiassignmentgroup67.streamlit.app/
 
-**Recording:** [Microsoft Stream link and timestamps](STREAM_LINK.txt)
+**Recording:** [Microsoft Stream recording][recording] | [Member timestamps](STREAM_LINK.txt)
+
+[recording]: https://wilpbitspilaniacin0-my.sharepoint.com/:v:/g/personal/2025ab05273_wilp_bits-pilani_ac_in/IQCYC0cElM7iQ5feqt6SuXyDAXvXSaEs9_UKeiVMBonLWEs?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=afoVhw&isSPOFile=1&xsdata=MDV8MDJ8fDI4YWE5Y2YxYzNlZjQ3NzQxZWMyMDhkZjU3OTkxNGE3fGUyNGFjMDk0ZWZkODRhNmI5OGQ1YTEyOWIzMmE4YzlhfDB8MHw2MzkzMjU5ODcwOTgwMDkyODJ8VW5rbm93bnxWR1ZoYlhOVFpXTjFjbWwwZVZObGNuWnBZMlY4ZXlKRFFTSTZJbFJsWVcxelgwRlVWRk5sY25acFkyVmZVMUJQVEU5R0lpd2lWaUk2SWpBdU1DNHdNREF3SWl3aVVDSTZJbGRwYmpNeUlpd2lRVTRpT2lKUGRHaGxjaUlzSWxkVUlqb3hNWDA9fDF8TDJOb1lYUnpMekU1T2pSaU9HRmlOelZrTjJNMk5EUmxaVFpoWXpSa01USXdaVGhtWXpsaE1UYzVRSFJvY21WaFpDNTJNaTl0WlhOellXZGxjeTh4TnprM01EQXhPVEEzTnpVeHxkMGFlNjVjYTUyYjg0Y2VkMWVjMjA4ZGY1Nzk5MTRhN3w2M2IzZThlOTM2MTU0Y2ZjODVlN2VhNzIyYWQ4YzU5ZQ%3D%3D&sdata=UVd5YVRUWk8vRDBIREpnQ3JqZVZaSmU5VHNEd0krc01ZMHJ1clgwMzFSZz0%3D&ovuser=e24ac094-efd8-4a6b-98d5-a129b32a8c9a%2C2025ab05247%40wilp.bits-pilani.ac.in
 
 ## Purpose
 A context-aware conversational workflow that tracks mandatory renewable-energy installation checks and prevents a site from being marked commissioned while any mandatory check is pending, failed, or lacks evidence. The current demonstration dataset is synthetic.
