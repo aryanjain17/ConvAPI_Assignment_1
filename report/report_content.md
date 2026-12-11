@@ -130,7 +130,7 @@ Use approved standards and installation documents as a controlled RAG corpus. Pr
 | Aryan Jain | 2025AB05273 | Streamlit interface | `app.py`; `a34bc27` | 00:00–02:35 |
 | Ravi Singh Bhadauria | 2025AB05247 | Dialogue management | `src/assistant.py`; `9ac65b5`, `05631c5`, `3122bbd`, `46499e2` | 02:36–05:57 |
 | HARISHANKAR JALAN | 2025AA05904 | SQLite and validation | `src/assistant.py`, `src/utils.py`; `1f05811` | 05:58–09:00 |
-| Khan Nabeel Aijazullah | 2025AA05942 | Checklist and commissioning rules | `src/assistant.py`, `src/seeding.py`; `cb7911e` | 09:00–14:01 |
+| Khan Nabeel Aijazullah | 2025AA05942 | Checklist and commissioning rules | `src/assistant.py`, `src/seeding.py`; `cb7911e` | 09:01–14:01 |
 
 ## 12. Reproduction and submission checklist
 - [ ] Run `pip install -r requirements.txt` in BITS Prayogshala and record the environment details.
