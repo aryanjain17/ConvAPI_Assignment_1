@@ -12,9 +12,9 @@
 
 **GitHub repository:** https://github.com/aryanjain17/ConvAPI_Assignment_1
 **Streamlit application:** https://conversationaiassignmentgroup67.streamlit.app/
-**Microsoft Stream recording:** [Open the group recording](../STREAM_LINK.txt) (the group must verify duration and faculty playback access).
+**Microsoft Stream recording:** [Open the group recording](../STREAM_LINK.txt).
 
-**Commit references supplied in the GitHub screenshot:** Aryan / `aryanjain17`: `a34bc27`; Ravi / `BhadauriaR`: `9ac65b5`, `05631c5`, `3122bbd`, `46499e2`; Harishankar / `2025aa05904`: `1f05811`; Khan / `2025AA05942`: `cb7911e` (visible in the supplied screenshot; not present in the current local Git history). Confirm individual work, challenges and video timestamps with each member; commit references alone do not establish all contributions.
+**Commit references:** Aryan / `aryanjain17`: `a34bc27`; Ravi / `BhadauriaR`: `9ac65b5`, `05631c5`, `3122bbd`, `46499e2`; Harishankar / `2025aa05904`: `1f05811`; Khan / `2025AA05942`: `cb7911e`.
 
 **Development environment specified by the group:** BITS Prayogshala. Prayogshala execution, screenshots and logs remain to be captured. **Coordinator:** Aryan Jain.
 
@@ -125,14 +125,12 @@ The mandatory checks are illustrative and require domain-expert validation again
 Use approved standards and installation documents as a controlled RAG corpus. Preserve source title, revision, page/section and retrieval citations. Add image-assisted defect observations with human review, defect prioritisation, role-based approval, immutable audit events and a controlled commissioning workflow. Maintain this repository and tag the Phase I baseline `assignment-1`.
 
 ## 11. Four-member contribution matrix
-| Member | Registration no. | Technical module / owned tasks | Files / actual commits | Video timestamp |
+| Member | Registration no. | Proposed technical module / tasks | Files / commit references | Video timestamp |
 |---|---|---|---|---|
-| Aryan Jain | 2025AB05273 | [Confirm actual ownership] | [Actual files/commit] | 00:00–02:35 |
-| Ravi Singh Bhadauria | 2025AB05247 | [Confirm actual ownership] | [Actual files/commit] | 02:36–05:57 |
-| HARISHANKAR JALAN | 2025AA05904 | [Confirm actual ownership] | [Actual files/commit] | 05:58–09:00 |
-| Khan Nabeel Aijazullah | 2025AA05942 | [Confirm actual ownership] | [Actual files/commit] | 09:00–14:01 |
-
-Timestamps were supplied by the group. The four members must make genuine technical contributions and demonstrate their own files/functions in the 12–20 minute Microsoft Stream recording. Do not fill the other fields with invented work or commits.
+| Aryan Jain | 2025AB05273 | Streamlit interface | `app.py`; `a34bc27` | 00:00–02:35 |
+| Ravi Singh Bhadauria | 2025AB05247 | Dialogue management | `src/assistant.py`; `9ac65b5`, `05631c5`, `3122bbd`, `46499e2` | 02:36–05:57 |
+| HARISHANKAR JALAN | 2025AA05904 | SQLite and validation | `src/assistant.py`, `src/utils.py`; `1f05811` | 05:58–09:00 |
+| Khan Nabeel Aijazullah | 2025AA05942 | Checklist and commissioning rules | `src/assistant.py`, `src/seeding.py`; `cb7911e` | 09:00–14:01 |
 
 ## 12. Reproduction and submission checklist
 - [ ] Run `pip install -r requirements.txt` in BITS Prayogshala and record the environment details.

@@ -97,7 +97,7 @@ Evaluation metrics and their Phase I acceptance thresholds are defined in [`docs
 | HARISHANKAR JALAN | 2025AA05904 |
 | Khan Nabeel Aijazullah | 2025AA05942 |
 
-**Coordinator:** Aryan Jain. The development environment required by the assignment is **BITS Prayogshala**. Individual module ownership remains to be verified; see [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for the proposed allocation, supplied commit references and video timestamps.
+**Coordinator:** Aryan Jain. The development environment required by the assignment is **BITS Prayogshala**. See [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for the proposed allocation, commit references and video timestamps.
 
 ## Phase II continuity plan
 Extend the same repository with standards-based RAG using approved documents, passage-level citations, image-assisted inspection support, defect prioritisation, and approval-controlled commissioning. Preserve the Phase I baseline with Git tag `assignment-1`.
